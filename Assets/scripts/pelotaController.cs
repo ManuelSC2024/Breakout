@@ -17,8 +17,10 @@ public class pelotaController : MonoBehaviour
     int brickCount;
     int sceneId;
     int contadorGolpes = 0;
+
     [SerializeField] float fuerzaIncrementada;
     [SerializeField] GameObject pala;
+
     bool halved = false;
 
 
@@ -120,7 +122,7 @@ public class pelotaController : MonoBehaviour
             GameManager.UpdateScore(ladrillos[tag]);
 
             // Destruimos el objeto
-            Destroy(other.gameObject);
+            DestroyBrick(other.gameObject);
         }
 
         if (tag == "pala")
@@ -165,12 +167,16 @@ public class pelotaController : MonoBehaviour
         GameManager.UpdateScore(ladrillos[obj.tag]);
         // Se destruye el objeto
         Destroy(obj);
-        // Actualizamos el contador de ladrillos destruidos
         ++brickCount;
+
+        int requiredBricks = GameManager.totalBricks[SceneManager.GetActiveScene().buildIndex];
+        Debug.Log($"Ladrillos: {brickCount} / Requeridos: {requiredBricks}");
         // Comprobamos si hemos alcanzado el máximo de ladrillos. Necesitamos el índice de la escena en la que nos encontramos para saber cuántos ladrillos tenemos.
-        if (brickCount == GameManager.totalBricks[SceneManager.GetActiveScene().buildIndex])
+        if (brickCount >= requiredBricks && requiredBricks > 0) 
         {
-            SceneManager.LoadScene(sceneId + 1);
+            rb.linearVelocity = Vector2.zero;
+            // Reproducir sonido de victoria antes de pasar
+            Invoke("NextScene", 3);
         }
     }
 

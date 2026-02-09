@@ -21,9 +21,7 @@ public class GameManager : MonoBehaviour
     public static void ResetGame()
     {
         score = 0;
-
         lives = 3;
-
         SceneManager.LoadScene(0);
     }
 

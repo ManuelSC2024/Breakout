@@ -31,8 +31,6 @@ public class PelotaController0 : MonoBehaviour
         Invoke("LanzarPelota", delay);
     }
 
-
-
     private void LanzarPelota(){
 
         //Reseteamos posición y velocidad
